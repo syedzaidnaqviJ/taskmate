@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<form action="/add" method="POST" class="add-form">
+    <input type="text" name="title" placeholder="Enter new task..." required>
+    <button type="submit">Add</button>
+</form>
+
+<div class="task-list">
+    {% if tasks %}
+        <ul>
+            {% for task in tasks %}
+                <li class="{{ 'done' if task.done else '' }}">
+                    <span>{{ loop.index }}. {{ task.title }}</span>
+                    {% if not task.done %}
+                        <a href="/complete/{{ loop.index0 }}" class="complete">✔</a>
+                    {% endif %}
+                    <a href="/delete/{{ loop.index0 }}" class="delete">✖</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="empty">No tasks yet — add one above!</p>
+    {% endif %}
+</div>
+{% endblock %}
